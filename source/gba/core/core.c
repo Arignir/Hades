@@ -598,6 +598,7 @@ core_idle_loop_eval(
 ) {
     struct core *core;
     struct idle_loop *idle_loop;
+    uint64_t timeout;
 
     core = &gba->core;
     idle_loop = &gba->idle_loop;
@@ -606,12 +607,25 @@ core_idle_loop_eval(
         return false;
     }
 
+    // Only fast-forward the loop on the 2nd iteration.
     if (idle_loop->first_visit) {
         idle_loop->first_visit = false;
         return false;
     }
 
+    // If no interrupt can ever be delivered: first, weird, wtf. 2nd, run the loop normally.
+    if (!gba->io.ime.raw || core->cpsr.irq_disable || !gba->io.int_enabled.raw) {
+        return false;
+    }
+
+    timeout = gba->scheduler.cycles + GBA_CYCLES_PER_FRAME;
+
     while (!(core->irq_line && !core->cpsr.irq_disable)) {
+        // Avoid getting the emulator thread stuck in this loop by using a timeout.
+        if (gba->scheduler.cycles >= timeout) {
+            return false;
+        }
+
         if (core->pending_dma && !core->is_dma_running) {
             mem_dma_do_all_pending_transfers(gba);
         }
