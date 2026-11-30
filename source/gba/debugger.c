@@ -146,7 +146,7 @@ debugger_execute_run_mode(
         case GBA_RUN_MODE_FRAME: {
             if (gba->debugger.frame.count) {
                 --gba->debugger.frame.count;
-                sched_run_for(gba, GBA_CYCLES_PER_PIXEL * GBA_SCREEN_REAL_WIDTH * GBA_SCREEN_HEIGHT);
+                sched_run_for(gba, GBA_CYCLES_PER_FRAME);
             } else {
                 gba_state_pause(gba);
             }

@@ -59,7 +59,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - arm.gba",
         rom=TestRoms.JSMOLKA_ARM.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_arm.png
         ''',
         screenshots=['jsmolka_arm.png'],
@@ -68,7 +68,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - bios.gba",
         rom=TestRoms.JSMOLKA_BIOS.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_bios.png
         ''',
         screenshots=['jsmolka_bios.png'],
@@ -77,7 +77,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - memory.gba",
         rom=TestRoms.JSMOLKA_MEMORY.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_memory.png
         ''',
         screenshots=['jsmolka_memory.png'],
@@ -86,7 +86,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - nes.gba",
         rom=TestRoms.JSMOLKA_NES.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_nes.png
         ''',
         screenshots=['jsmolka_nes.png'],
@@ -95,7 +95,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - thumb.gba",
         rom=TestRoms.JSMOLKA_THUMB.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_thumb.png
         ''',
         screenshots=['jsmolka_thumb.png'],
@@ -104,7 +104,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - unsafe.gba",
         rom=TestRoms.JSMOLKA_UNSAFE.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_unsafe.png
         ''',
         screenshots=['jsmolka_unsafe.png'],
@@ -113,7 +113,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - save/sram.gba",
         rom=TestRoms.JSMOLKA_SAVE_SRAM.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_sram.png
         ''',
         screenshots=['jsmolka_sram.png'],
@@ -122,7 +122,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - save/none.gba",
         rom=TestRoms.JSMOLKA_SAVE_NONE.value,
         code='''
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/jsmolka_none.png
         ''',
         screenshots=['jsmolka_none.png'],
@@ -131,7 +131,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - save/flash64.gba",
         rom=TestRoms.JSMOLKA_SAVE_FLASH64.value,
         code='''
-            frame 110
+            frame 77
             screenshot ./.tests_screenshots/jsmolka_flash64.png
         ''',
         screenshots=['jsmolka_flash64.png'],
@@ -140,7 +140,7 @@ TESTS_SUITE: List[Test] = [
         name="Jsmolka - save/flash128.gba",
         rom=TestRoms.JSMOLKA_SAVE_FLASH128.value,
         code='''
-            frame 110
+            frame 77
             screenshot ./.tests_screenshots/jsmolka_flash128.png
         ''',
         screenshots=['jsmolka_flash128.png'],
@@ -153,9 +153,9 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key a true
-            frame 20
+            frame 15
             key a false
-            frame 220
+            frame 150
 
             screenshot ./.tests_screenshots/mgba_suite_memory.png
         ''',
@@ -166,58 +166,58 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 20
+            frame 15
             key down false
             key a true
-            frame 20
+            frame 15
             key a false
-            frame 100
+            frame 75
 
             screenshot ./.tests_screenshots/mgba_suite_io.png
         ''',
         screenshots=['mgba_suite_io.png'],
     ),
     Test(
-        name="mGBA Suite - Timing",  # NOTE: Only passing 1918/2020 tests for now.
+        name="mGBA Suite - Timing",  # NOTE: Only passing 2006/2020 tests for now.
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 40
+            frame 30
             key down false
             key a true
-            frame 20
+            frame 15
             key a false
-            frame 290
+            frame 200
 
             screenshot ./.tests_screenshots/mgba_suite_timing.png
         ''',
         screenshots=['mgba_suite_timing.png'],
     ),
     Test(
-        name="mGBA Suite - Timer Count-Up",  # NOTE: Only passing 211/936 tests for now.
+        name="mGBA Suite - Timer Count-Up",  # NOTE: Only passing 513/936 tests for now.
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 50
+            frame 35
             key down false
             key a true
             frame 20
             key a false
-            frame 205
+            frame 145
 
             screenshot ./.tests_screenshots/mgba_suite_timer_count_up.png
         ''',
         screenshots=['mgba_suite_timer_count_up.png'],
     ),
     Test(
-        name="mGBA Suite - Timer IRQ",  # NOTE: Only passing 28/90 tests for now.
+        name="mGBA Suite - Timer IRQ",
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 60
+            frame 40
             key down false
             key a true
-            frame 20
+            frame 15
             key a false
 
             screenshot ./.tests_screenshots/mgba_suite_timer_irq.png
@@ -229,10 +229,10 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 70
+            frame 50
             key down false
             key a true
-            frame 30
+            frame 20
             key a false
 
             screenshot ./.tests_screenshots/mgba_suite_shifter.png
@@ -244,10 +244,10 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 80
+            frame 55
             key down false
             key a true
-            frame 20
+            frame 15
             key a false
 
             screenshot ./.tests_screenshots/mgba_suite_carry.png
@@ -259,10 +259,10 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 85
+            frame 60
             key down false
             key a true
-            frame 30
+            frame 20
             key a false
 
             screenshot ./.tests_screenshots/mgba_suite_multiply_long.png
@@ -274,10 +274,10 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 95
+            frame 65
             key down false
             key a true
-            frame 80
+            frame 55
             key a false
 
             screenshot ./.tests_screenshots/mgba_suite_bios.png
@@ -289,12 +289,12 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.MGBA_SUITE.value,
         code='''
             key down true
-            frame 100
+            frame 70
             key down false
             key a true
-            frame 20
+            frame 15
             key a false
-            frame 260
+            frame 185
 
             screenshot ./.tests_screenshots/mgba_suite_dma.png
         ''',
@@ -307,7 +307,7 @@ TESTS_SUITE: List[Test] = [
         name="NBA Tests - Timer Reload",
         rom=TestRoms.NBA_TIMER_RELOAD.value,
         code='''
-            frame 15
+            frame 11
 
             screenshot ./.tests_screenshots/nba_timer_reload.png
         ''',
@@ -317,7 +317,7 @@ TESTS_SUITE: List[Test] = [
         name="NBA Tests - Timer Start/Stop",
         rom=TestRoms.NBA_TIMER_START_STOP.value,
         code='''
-            frame 15
+            frame 11
 
             screenshot ./.tests_screenshots/nba_timer_start_stop.png
         ''',
@@ -327,7 +327,7 @@ TESTS_SUITE: List[Test] = [
         name="NBA Tests - DMA Latch",
         rom=TestRoms.NBA_DMA_LATCH.value,
         code='''
-            frame 15
+            frame 11
 
             screenshot ./.tests_screenshots/nba_dma_latch.png
         ''',
@@ -337,7 +337,7 @@ TESTS_SUITE: List[Test] = [
         name="NBA Tests - DMA Start Delay",
         rom=TestRoms.NBA_DMA_START_DELAY.value,
         code='''
-            frame 15
+            frame 11
 
             screenshot ./.tests_screenshots/nba_dma_start_delay.png
         ''',
@@ -347,7 +347,7 @@ TESTS_SUITE: List[Test] = [
         name="NBA Tests - IRQ Delay",
         rom=TestRoms.NBA_IRQ_DELAY.value,
         code='''
-            frame 15
+            frame 11
 
             screenshot ./.tests_screenshots/nba_irq_delay.png
         ''',
@@ -360,7 +360,7 @@ TESTS_SUITE: List[Test] = [
         name="Hades Tests - DMA Latch",
         rom=TestRoms.HADES_DMA_LATCH.value,
         code='''
-            frame 20
+            frame 14
             screenshot ./.tests_screenshots/hades_dma_latch.png
         ''',
         screenshots=['hades_dma_latch.png'],
@@ -369,7 +369,7 @@ TESTS_SUITE: List[Test] = [
         name="Hades Tests - DMA Start Delay",
         rom=TestRoms.HADES_DMA_START_DELAY.value,
         code='''
-            frame 20
+            frame 14
             screenshot ./.tests_screenshots/hades_dma_start_delay.png
         ''',
         screenshots=['hades_dma_start_delay.png'],
@@ -378,7 +378,7 @@ TESTS_SUITE: List[Test] = [
         name="Hades Tests - BIOS Openbus",
         rom=TestRoms.HADES_BIOS_OPENBUS.value,
         code='''
-            frame 20
+            frame 14
             screenshot ./.tests_screenshots/hades_bios_openbus.png
         ''',
         screenshots=['hades_bios_openbus.png'],
@@ -387,7 +387,7 @@ TESTS_SUITE: List[Test] = [
         name="Hades Tests - Timer Basic",
         rom=TestRoms.HADES_TIMER_BASIC.value,
         code='''
-            frame 20
+            frame 14
             screenshot ./.tests_screenshots/hades_timer_basic.png
         ''',
         screenshots=['hades_timer_basic.png'],
@@ -397,7 +397,7 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.HADES_CHEAT_CODEBREAKER_BASIC.value,
         cheats=[TestCheats.HADES_CHEAT_CODEBREAKER_BASIC.value],
         code='''
-            frame 20
+            frame 14
             screenshot ./.tests_screenshots/hades_cheat_codebreaker_basic.png
         ''',
         screenshots=['hades_cheat_codebreaker_basic.png'],
@@ -407,11 +407,11 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.HADES_CHEAT_CODEBREAKER_ADVANCE.value,
         cheats=[TestCheats.HADES_CHEAT_CODEBREAKER_ADVANCE.value],
         code='''
-            frame 20
+            frame 14
             key select true
-            frame 10
+            frame 7
             key select false
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/hades_cheat_codebreaker_advance.png
         ''',
         screenshots=['hades_cheat_codebreaker_advance.png'],
@@ -421,7 +421,7 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.HADES_CHEAT_GAMESHARK_BASIC.value,
         cheats=[TestCheats.HADES_CHEAT_GAMESHARK_BASIC.value],
         code='''
-            frame 20
+            frame 14
             screenshot ./.tests_screenshots/hades_cheat_gameshark_basic.png
         ''',
         screenshots=['hades_cheat_gameshark_basic.png'],
@@ -431,11 +431,11 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.HADES_CHEAT_GAMESHARK_ADVANCE.value,
         cheats=[TestCheats.HADES_CHEAT_GAMESHARK_ADVANCE.value],
         code='''
-            frame 20
+            frame 14
             key gs true
-            frame 10
+            frame 7
             key gs false
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/hades_cheat_gameshark_advance.png
         ''',
         screenshots=['hades_cheat_gameshark_advance.png'],
@@ -445,7 +445,7 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.HADES_CHEAT_PARV3_BASIC.value,
         cheats=[TestCheats.HADES_CHEAT_PARV3_BASIC.value],
         code='''
-            frame 20
+            frame 14
             screenshot ./.tests_screenshots/hades_cheat_parv3_basic.png
         ''',
         screenshots=['hades_cheat_parv3_basic.png'],
@@ -455,11 +455,11 @@ TESTS_SUITE: List[Test] = [
         rom=TestRoms.HADES_CHEAT_PARV3_ADVANCE.value,
         cheats=[TestCheats.HADES_CHEAT_PARV3_ADVANCE.value],
         code='''
-            frame 20
+            frame 14
             key ar true
-            frame 10
+            frame 7
             key ar false
-            frame 10
+            frame 7
             screenshot ./.tests_screenshots/hades_cheat_parv3_advance.png
         ''',
         screenshots=['hades_cheat_parv3_advance.png'],
@@ -470,7 +470,7 @@ TESTS_SUITE: List[Test] = [
         name="AGS - Aging Tests",
         rom=TestRoms.AGS.value,
         code='''
-            frame 425
+            frame 298
             screenshot ./.tests_screenshots/ags_01.png
         ''',
         screenshots=['ags_01.png'],
@@ -483,34 +483,34 @@ TESTS_SUITE: List[Test] = [
         code='''
             key l true
             key r true
-            frame 10
+            frame 7
             key l false
             key r false
             key down true
-            frame 5
+            frame 4
             key down false
             key a true
-            frame 5
+            frame 3
             key a false
             key down true
-            frame 50
+            frame 35
             key down false
         ''' + ''.join(f'''
             key a true
-            frame 10
+            frame 5
             screenshot ./.tests_screenshots/ags_ppu_{i:02d}.png
             key a false
-            frame 10
+            frame 5
             '''
             for i in range(1, 11)
         ) + '''
-            frame 150 # 130
+            frame 115
         ''' + ''.join(f'''
             key a true
-            frame 10
+            frame 5
             screenshot ./.tests_screenshots/ags_ppu_{i:02d}.png
             key a false
-            frame 10
+            frame 5
             '''
             for i in range(11, 51)
         ),

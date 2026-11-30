@@ -258,8 +258,8 @@ gba_state_reset(
             gba,
             NEW_REPEAT_EVENT(
                 SCHED_EVENT_FRAME_LIMITER,
-                GBA_CYCLES_PER_PIXEL * GBA_SCREEN_REAL_WIDTH * GBA_SCREEN_REAL_HEIGHT,  // Timing of first trigger
-                GBA_CYCLES_PER_PIXEL * GBA_SCREEN_REAL_WIDTH * GBA_SCREEN_REAL_HEIGHT   // Period
+                GBA_CYCLES_PER_FRAME,       // Timing of first trigger
+                GBA_CYCLES_PER_FRAME        // Period
             )
         );
     }
