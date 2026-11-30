@@ -194,7 +194,6 @@ app_path_backup(
     }
 }
 
-
 char *
 app_path_cheats(
     struct app const *app,
@@ -209,17 +208,17 @@ app_path_cheats(
 
     // The path contains a '/'
     if (rom_basename) {
-        dirname_len = rom_basename - rom;
         ++rom_basename; // Skip the '/' and point to the first char of the basename
+        dirname_len = rom_basename - rom; // Including the trailing `/`
     } else {
         dirname_len = 0;
         rom_basename = rom;
     }
 
     rom_ext = strrchr(rom_basename, '.');
-    basename_len = rom_ext - rom_basename;
+    basename_len = rom_ext ? (size_t)(rom_ext - rom_basename) : strlen(rom_basename);
 
-    return hs_format("%.*s/%.*s.cheats.json", (int)dirname_len, rom, (int)basename_len, rom_basename);
+    return hs_format("%.*s%.*s.cheats.json", (int)dirname_len, rom, (int)basename_len, rom_basename);
 }
 
 void
