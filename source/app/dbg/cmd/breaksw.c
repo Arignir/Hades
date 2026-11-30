@@ -19,6 +19,21 @@ debugger_cmd_break_sw_create(
     uint32_t addr,
     bool thumb
 ) {
+    if (addr < CART_0_START || addr > CART_2_END) {
+        printf(
+            "Software breakpoints only work on ROM addresses (%s0x%08x%s-%s0x%08x%s), use %sbreakhw%s instead.\n",
+            g_light_magenta,
+            CART_0_START,
+            g_reset,
+            g_light_magenta,
+            CART_2_END,
+            g_reset,
+            g_light_green,
+            g_reset
+        );
+        return;
+    }
+
     app->debugger.sw_breakpoints = realloc(
         app->debugger.sw_breakpoints,
         sizeof(struct sw_breakpoint) * (app->debugger.sw_breakpoints_len + 1)
