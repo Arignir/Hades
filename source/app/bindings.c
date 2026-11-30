@@ -370,7 +370,8 @@ app_bindings_process(
     // Ignore the remaining bindings if the game is running and the UI is active and focused.
     // This ensures we can safely navigate the UI using the keyboard/gamepad without moving the character in the game
     // currently being played.
-    if (igGetHoveredID() || igGetFocusID()) {
+    // NOTE: Let release events go through to avoid keys getting stuck when navigating the UI.
+    if (pressed && (igGetHoveredID() || igGetFocusID())) {
         return ;
     }
 
