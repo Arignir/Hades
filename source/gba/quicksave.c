@@ -10,6 +10,11 @@
 #include <string.h>
 #include "gba/gba.h"
 
+// Versioning used to ensure we are not loading a quicksave made with an
+// out-of-date, incompatible version of Hades.
+#define QUICKSAVE_MAGIC     "HADESQSV"
+#define QUICKSAVE_VERSION   1u
+
 // Not always true, but it's for optimization purposes so it's not a big deal
 // if the page size isn't 4k.
 #define PAGE_SIZE           4096u
@@ -67,6 +72,7 @@ quicksave(
     size_t *size
 ) {
     struct quicksave_buffer buffer;
+    uint64_t version;
     uint8_t *patched_rom;
     uint8_t *active_rom;
     size_t i;
@@ -75,12 +81,17 @@ quicksave(
     buffer.size = 0;
     buffer.index = 0;
 
+    version = QUICKSAVE_VERSION;
+
     // Store the memory as if no ROM patch was applied, since `patched_rom` is a heap pointer.
     // Patches are re-applied after a quickload.
     patched_rom = gba->memory.patched_rom;
     active_rom = gba->memory.active_rom;
     gba->memory.patched_rom = NULL;
     gba->memory.active_rom = NULL;
+
+    quicksave_write(&buffer, (uint8_t *)QUICKSAVE_MAGIC, sizeof(uint64_t));
+    quicksave_write(&buffer, (uint8_t *)&version, sizeof(uint64_t));
 
     quicksave_write(&buffer, (uint8_t *)&gba->core, sizeof(gba->core));
     quicksave_write(&buffer, (uint8_t *)&gba->memory, sizeof(gba->memory));
@@ -115,19 +126,37 @@ quicksave(
 /*
 ** Load a new state for the emulator from the given save state.
 */
-bool
+enum quickload_status
 quickload(
     struct gba *gba,
     uint8_t *data,
     size_t size
 ) {
     struct quicksave_buffer buffer;
-    bool ret;
+    char magic[array_length(QUICKSAVE_MAGIC)];
+    uint64_t version;
     size_t i;
 
     buffer.data = data;
     buffer.size = size;
     buffer.index = 0;
+
+    memset(magic, 0, sizeof(magic));
+    version = 0;
+
+    // Magic check
+    if (
+        quicksave_read(&buffer, (uint8_t *)&magic, sizeof(uint64_t))
+        || quicksave_read(&buffer, (uint8_t *)&version, sizeof(uint64_t))
+        || strncmp(magic, QUICKSAVE_MAGIC, sizeof(uint64_t))
+    ) {
+        return QUICKLOAD_ERR_INVALID;
+    }
+
+    // Version check
+    if (version != QUICKSAVE_VERSION) {
+        return QUICKLOAD_ERR_VERSION;
+    }
 
     // The ROM patches are re-applied once the save state is loaded.
     free(gba->memory.patched_rom);
@@ -154,8 +183,7 @@ quickload(
         || quicksave_read(&buffer, (uint8_t *)&gba->scheduler.next_event, sizeof(uint64_t))
         || quicksave_read(&buffer, (uint8_t *)&gba->scheduler.events_size, sizeof(size_t))
     ) {
-        ret = true;
-        goto end;
+        goto corrupted;
     }
 
     gba->scheduler.events = calloc(gba->scheduler.events_size, sizeof(struct scheduler_event));
@@ -174,21 +202,23 @@ quickload(
             || quicksave_read(&buffer, (uint8_t *)&event->period, sizeof(uint64_t))
             || quicksave_read(&buffer, (uint8_t *)&event->args, sizeof(struct event_args))
         ) {
-            ret = true;
-            goto end;
+            goto corrupted;
         }
     }
 
     sched_minheap_rebuild(gba);
 
-    ret = false;
-
-end:
     gba->idle_loop.first_visit = true;
 
     gba->memory.patched_rom = NULL;
     gba->memory.active_rom = gba->memory.unpatched_rom;
     mem_refresh_rom_patches(gba);
 
-    return ret;
+    return QUICKLOAD_OK;
+
+corrupted:
+    gba->memory.patched_rom = NULL;
+    gba->memory.active_rom = gba->memory.unpatched_rom;
+
+    return QUICKLOAD_ERR_CORRUPTED;
 }

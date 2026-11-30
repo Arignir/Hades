@@ -579,10 +579,20 @@ gba_process_message(
         };
         case MESSAGE_QUICKLOAD: {
             struct message_quickload const *msg_quickload;
+            struct notification_quickload notif;
+
+            notif.header.kind = NOTIFICATION_QUICKLOAD;
+            notif.header.size = sizeof(struct notification_quickload);
 
             msg_quickload = (struct message_quickload const *)message;
-            quickload(gba, msg_quickload->data, msg_quickload->size); // TODO FIXME Send back & handle any errors when loading the save state.
-            gba_send_notification(gba, NOTIFICATION_QUICKLOAD);
+
+            notif.status = quickload(gba, msg_quickload->data, msg_quickload->size);
+            gba_send_notification_raw(gba, &notif.header);
+
+            // Prevent a corrupted gba state to keep running.
+            if (notif.status == QUICKLOAD_ERR_CORRUPTED) {
+                gba_state_stop(gba);
+            }
             break;
         };
         case MESSAGE_CHEATS: {

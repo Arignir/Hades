@@ -61,6 +61,13 @@ enum gba_keys {
     KEY_MIN = KEY_A,
 };
 
+enum quickload_status {
+    QUICKLOAD_OK = 0,
+    QUICKLOAD_ERR_INVALID,     // Invalid magic
+    QUICKLOAD_ERR_VERSION,     // Incompatible version number
+    QUICKLOAD_ERR_CORRUPTED,   // Truncated content
+};
+
 struct gba_cheat_raw {
     bool enabled;
 

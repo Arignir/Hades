@@ -105,18 +105,52 @@ qsave_finally:
             break;
         };
         case NOTIFICATION_QUICKLOAD: {
+            struct notification_quickload *qload;
+
+            qload = (struct notification_quickload *)notif;
+
             hs_assert(app->emulation.quickload_request.enabled);
 
-            app_new_notification(
-                app,
-                UI_NOTIFICATION_SUCCESS,
-                "Game state loaded."
-            );
+            switch (qload->status) {
+                case QUICKLOAD_OK: {
+                    app_new_notification(
+                        app,
+                        UI_NOTIFICATION_SUCCESS,
+                        "Game state loaded."
+                    );
+                    break;
+                }
+                case QUICKLOAD_ERR_INVALID: {
+                    app_new_notification(
+                        app,
+                        UI_NOTIFICATION_ERROR,
+                        "Failed to load game state: the file isn't a valid save state."
+                    );
+                    break;
+                }
+                case QUICKLOAD_ERR_VERSION: {
+                    app_new_notification(
+                        app,
+                        UI_NOTIFICATION_ERROR,
+                        "Failed to load game state: the save state was made by a different version of Hades."
+                    );
+                    break;
+                }
+                case QUICKLOAD_ERR_CORRUPTED: {
+                    app_new_notification(
+                        app,
+                        UI_NOTIFICATION_ERROR,
+                        "Failed to load game state: the save state is corrupted."
+                    );
+                    break;
+                }
+            }
 
             free(app->emulation.quickload_request.data);
 
             app->emulation.quickload_request.enabled = false;
             app->emulation.quickload_request.data = NULL;
+
             break;
         };
         case NOTIFICATION_RUMBLE: {
@@ -1167,6 +1201,17 @@ app_emulator_quickload(
 
     if (app->emulation.quickload_request.enabled) {
         hs_logln(HS_WARN, "A saved state is already being loaded by the emulator, ignoring the new request.");
+        return;
+    }
+
+    if (!app->file.qsaves[idx].exist) {
+        app_new_notification(
+            app,
+            UI_NOTIFICATION_ERROR,
+            "No save state in slot %u.",
+            idx + 1
+        );
+
         return;
     }
 

@@ -330,7 +330,7 @@ void mem_backup_storage_write_to_disk(struct gba *gba);
 
 /* gba/quicksave.c */
 void quicksave(struct gba *gba, uint8_t **data, size_t *size);
-bool quickload(struct gba *gba, uint8_t *data, size_t size);
+enum quickload_status quickload(struct gba *gba, uint8_t *data, size_t size);
 
 /*
 ** The following memory-accessors are used by the PPU for fast memory access

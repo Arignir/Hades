@@ -160,6 +160,11 @@ struct notification_quicksave {
     size_t size;
 };
 
+struct notification_quickload {
+    struct event_header header;
+    enum quickload_status status;
+};
+
 #ifdef WITH_DEBUGGER
 
 struct notification_breakpoint {
