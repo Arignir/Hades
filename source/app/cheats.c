@@ -67,7 +67,7 @@ app_cheats_load(
 
     hs_logln(HS_INFO, "Using cheats at \"%s%s%s\".", g_light_green, path, g_reset);
 
-    file = hs_fopen(path, "r");
+    file = hs_fopen(path, "rb");
     if (!file) {
         hs_logln(HS_ERROR, "Failed to open \"%s\": %s", path, strerror(errno));
         return;
@@ -77,7 +77,7 @@ app_cheats_load(
     data_len = ftell(file);
     rewind(file);
 
-    data = calloc(1, data_len);
+    data = calloc(1, data_len + 1);
     hs_assert(data);
 
     if (fread(data, 1, data_len, file) != data_len) {
